@@ -1,0 +1,11 @@
+# Dependencias (Render las instala con npm install)
+node_modules/
+
+# Estado del live: se crea solo al correr el juego, no se sube a GitHub
+data/state.json
+data/blacklist.json
+
+# Logs y secretos locales
+*.log
+.env
+.DS_Store

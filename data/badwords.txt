@@ -1,0 +1,129 @@
+# ============================================================
+#  PALABRAS PROHIBIDAS — La Guagua Loca
+# ============================================================
+# Una palabra o frase por línea. Las líneas que empiezan con # se ignoran.
+# No importan mayúsculas, tildes, letras repetidas (puuuta) ni números
+# usados como letras (p3nd3j0, put4). El filtro ya lo resuelve solo.
+#
+#   palabra      -> la palabra exacta (también su plural con s / es)
+#   palabra*     -> cualquier palabra que EMPIECE así (pendej* = pendejo, pendeja, pendejada…)
+#   *palabra*    -> la palabra aunque esté pegada a otras (úsalo solo con
+#                   palabras largas y únicas, para no tapar palabras normales)
+#   dos palabras -> frase de varias palabras
+#
+# Ojo: "verg*" taparía "vergüenza" y "pito" taparía la bocina (pita).
+# Por eso algunas van exactas. Prueba tus cambios con el simulador.
+# Después de editar: botón "Recargar listas" en el panel (o reinicia).
+# ============================================================
+
+# --- Generales / varios países ---
+puta
+puto
+put*
+*hijueput*
+*hijodeput*
+*hijoeput*
+*hdp*
+hp
+mierd*
+carajo
+coño
+cojon*
+joder
+jodid*
+*pendej*
+cabron*
+verga
+vergazo*
+chinga*
+chingon*
+*chingatumadre*
+culo
+culito
+culero*
+culiao*
+culiad*
+pinche
+mamon*
+*mamaguev*
+*mamahuev*
+*mamaguebo*
+mamabicho*
+huevon*
+guevon*
+webon*
+weon*
+aweonao*
+boludo*
+pelotud*
+gilipoll*
+cojud*
+*conchatumadre*
+*conchetumadre*
+*conchesumadre*
+*conchatumare*
+*conchetumare*
+malparid*
+gonorrea*
+*maricon*
+marica
+marico
+mariquit*
+joto
+puñeta*
+*singao*
+singar
+singada
+singate
+singue
+toto
+chocha
+zorra
+perra
+bastard*
+imbecil*
+idiota
+estupid*
+retrasad*
+mongol*
+subnormal*
+tarad*
+cretino*
+lameculo*
+chupapija*
+pija
+polla
+nalga*
+teta
+tetona*
+*porno*
+xxx
+sexo
+sexy
+*nudes*
+nude
+desnud*
+encuerad*
+*onlyfans*
+violar*
+violacion*
+matate
+*suicidat*
+suicid*
+kys
+te voy a matar
+te mato
+muerete
+nazi*
+hitler
+
+# --- Odio / burlas a nacionalidades o grupos ---
+sudaca*
+veneco*
+maldito haitiano
+malditos haitianos
+fuera haitianos
+fuera venecos
+negro de mierda
+indio de mierda
+mono asqueroso

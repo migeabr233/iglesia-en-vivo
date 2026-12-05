@@ -1,0 +1,20 @@
+# Blueprint de Render para IGLESIA EN VIVO.
+# Con este archivo, Render crea solo el servicio web gratis al conectar el repo.
+# No hay disco persistente en el plan gratis: data/state.json (gente y likes)
+# se pierde cuando el servicio se duerme o reinicia, y la iglesia arranca vacía.
+services:
+  - type: web
+    name: iglesia-en-vivo
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Tu usuario de TikTok SIN la @. Si lo dejas vacío, lo escribes luego en el panel.
+      - key: TIKTOK_USERNAME
+        value: ""
+      # PANEL_TOKEN no va aquí: se pone en el panel de Render (Environment)
+      # con una clave que solo tú sepas, para que nadie más abra tu panel.

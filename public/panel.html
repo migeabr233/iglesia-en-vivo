@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGLESIA EN VIVO — Panel del host</title>
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<header>
+  <h1>⛪ IGLESIA EN VIVO — Panel del host</h1>
+  <div id="conn" class="conn off">Sin conexión</div>
+</header>
+<div id="notices"></div>
+
+<section class="card">
+  <h2>Estado</h2>
+  <div class="grid" id="status">
+    <div>TikTok: <b id="st-tiktok">—</b></div>
+    <div>Simulador: <b id="st-sim">—</b></div>
+    <div>Espectadores: <b id="st-viewers">—</b></div>
+    <div>Likes: <b id="st-likes">—</b></div>
+    <div>En la iglesia: <b id="st-pax">—</b></div>
+    <div>En la puerta: <b id="st-queue">—</b></div>
+    <div>Modo: <b id="st-mode">—</b></div>
+    <div>Versículo: <b id="st-verse">—</b></div>
+  </div>
+  <div class="row">
+    <label>TikTok @ <input id="tt-user" placeholder="usuario sin @" size="18"></label>
+    <button id="btn-tt-connect">Conectar TikTok</button>
+    <button id="btn-tt-disconnect">Desconectar</button>
+    <button id="btn-sim">Simulador: OFF</button>
+    <button id="btn-burst">Ráfaga de prueba (50/s × 3s)</button>
+    <button id="btn-reload">Recargar listas</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🤖 Gente simulada (la controlas tú)</h2>
+  <div class="grid">
+    <div>Simulada: <b id="st-sim-count">0</b></div>
+    <div>Real: <b id="st-real-count">0</b></div>
+    <div>Total: <b id="st-total-count">0/168</b></div>
+  </div>
+  <p id="sim-warning" class="hint" hidden>⚠️ Estás conectado a TikTok en vivo: la gente simulada se mezcla con la gente real en la pantalla.</p>
+  <div class="row">
+    <label>Llenar hasta <input id="sim-target" type="number" min="0" max="168" value="50" style="width:70px"></label>
+    <button id="btn-sim-fill">Llenar hasta</button>
+    <button id="btn-sim-add10">+10</button>
+    <button id="btn-sim-add25">+25</button>
+    <button id="btn-sim-full">Llenar iglesia (168)</button>
+    <button id="btn-sim-remove-all" class="danger">Sacar simulados</button>
+  </div>
+  <p class="hint">La gente simulada entra caminando por la puerta y se sienta; al sacarla, sale caminando. Estos botones nunca sacan a la gente real (en la lista se ven con 🤖). El interruptor "Simulador ON/OFF" de arriba es aparte: ese es el chat, likes y regalos automáticos.</p>
+</section>
+
+<section class="card">
+  <h2>Modos del culto (cambiar a mano)</h2>
+  <div class="row" id="modes">
+    <button data-mode="predica">📖 Prédica</button>
+    <button data-mode="alabanza">🎶 Alabanza</button>
+    <button data-mode="gozo">💃 Gozo</button>
+    <button data-mode="lectura">📕 Lectura de la Biblia</button>
+    <button data-mode="oracion">🙏 Oración</button>
+  </div>
+  <div class="row">
+    <button id="btn-next-verse">📜 Siguiente versículo</button>
+    <button id="btn-sermon">🎙️ Sermón (voz IA): OFF</button>
+    <button id="btn-pause">⏸ Pausar</button>
+    <button id="btn-sound">🔊 Sonido: ON</button>
+    <button id="btn-clear">🧹 Limpiar globitos</button>
+    <button id="btn-ranking">🏆 Hermano del día</button>
+    <button id="btn-reset" class="danger">↺ Reiniciar culto</button>
+  </div>
+  <p class="hint">Atajos: P = prédica · A = alabanza · G = gozo · L = lectura · O = oración · V = versículo · S = sermón · B = limpiar globitos · Espacio = pausar</p>
+  <p class="hint">Cámaras en la escena: abre la escena con ?cam=general, atras, frente, lateral o pulpito. En la escena, teclas 1-5 también cambian la cámara.</p>
+</section>
+
+<section class="card">
+  <h2>Anuncio del pastor</h2>
+  <div class="row">
+    <input id="announce-text" placeholder="Escribe el anuncio que sale en pantalla…" size="60" maxlength="140">
+    <button id="btn-announce">📢 Mostrar anuncio</button>
+  </div>
+  <h2>Comentario de prueba</h2>
+  <div class="row">
+    <input id="test-text" placeholder="Comentario falso (entra “Prueba del host”)…" size="60" maxlength="300">
+    <button id="btn-test">💬 Enviar como comentario</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>En la iglesia (<span id="pax-count">0</span>)</h2>
+  <table id="pax-table">
+    <thead><tr><th>Nombre</th><th>@usuario</th><th>Asiento</th><th>Msgs</th><th>Min</th><th>Inactivo</th><th>1ª fila</th><th>Acciones</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <h2>En la puerta (<span id="queue-count">0</span>)</h2>
+  <ul id="queue-list"></ul>
+  <h2>🏆 Ranking del día</h2>
+  <ol id="ranking"></ol>
+  <h2>🚫 Bloqueados (<span id="bl-count">0</span>)</h2>
+  <ul id="blacklist"></ul>
+</section>
+
+<section class="card">
+  <h2>Últimos comentarios</h2>
+  <ul id="log"></ul>
+  <h2>🎁 Regalos</h2>
+  <ul id="gifts"></ul>
+</section>
+
+<script src="js/net.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
